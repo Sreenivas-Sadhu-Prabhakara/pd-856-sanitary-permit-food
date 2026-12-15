@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; frame-src 'none'; connect-src 'none'; form-action 'none'">
+  <title>PD 856 sanitary permit &amp; food-establishment self-audit · Open MSME</title>
+  <meta name="description" content="Self-inspect a Philippine food establishment against the PD 856 checklist you load yourself, list the exact defects to fix before the sanitary inspector arrives, and track sanitary-permit and food-handler health-certificate expiry. Runs entirely in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="PD 856 sanitary permit &amp; food-establishment self-audit · Open MSME">
+  <meta property="og:description" content="A self-assessment against the checklist you load from your own copy of PD 856 and its IRR. It is not a sanitary rating and it predicts nothing.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">PD 856 self-audit</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Food service · Philippines</div>
+        <h1>PD 856 sanitary permit &amp; food-establishment self-audit</h1>
+        <p class="lede">Walk your own kitchen against the food-establishment checklist <strong>you load from your own copy</strong> of the Code on Sanitation and its IRR, before the sanitary inspector does. The tool tells you what is still unchecked, lists every defect with the item and the source it came from, and tracks when your sanitary permit and your food handlers' health certificates run out.</p>
+        <div class="who">
+          <span class="pill">Carinderias · restaurants · bakeries · caterers · food stalls</span>
+          <span class="pill reg">PD 856 Code on Sanitation</span>
+          <span class="pill reg">LGU sanitary permit</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="note bad" id="top-warning">
+        <strong>Read this first — what this tool is, and is not.</strong>
+        <ul>
+          <li>A <strong>sanitary rating</strong> and a <strong>sanitary permit</strong> are determinations made by a health officer or sanitary inspector after an inspection. This tool makes neither, <strong>predicts neither</strong>, and binds nobody. What it produces is <em>your own self-assessment against the checklist you loaded</em>.</li>
+          <li>It ships with <strong>no checklist and no rating bands at all</strong> — not even an example. The food-establishment checklist and the score bands behind an A / B / C / D rating are published regulation, and a checklist written from memory would tell you that you are ready when you are not. You load them from your own copy of <strong>Presidential Decree No. 856</strong> and its Implementing Rules and Regulations, or from the inspection form your city or municipal health office uses, and you record where each line came from.</li>
+          <li>While <strong>anything is unchecked it refuses to estimate a band</strong> and tells you how many are left. An unchecked item is not a passed item.</li>
+          <li>Everything stays in this browser on this device. Kitchen photos and health-certificate details are never uploaded anywhere — the page is not allowed to make a network call at all.</li>
+        </ul>
+      </div>
+
+      <div class="cols calc">
+        <section class="card" id="step-setup">
+          <h2>1 · Your establishment and your copy of the checklist</h2>
+          <div class="field">
+            <label for="f-establishment">Establishment <span class="hint">stays in this browser</span></label>
+            <input type="text" id="f-establishment" maxlength="120" autocomplete="off" placeholder="e.g. Aling Nena Carinderia">
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f-lgu">City / municipality</label>
+              <input type="text" id="f-lgu" maxlength="90" autocomplete="off" placeholder="the LGU that issues your permit">
+            </div>
+            <div class="field">
+              <label for="f-assessedOn">Date of this self-assessment</label>
+              <input type="date" id="f-assessedOn">
+            </div>
+          </div>
+          <h2 class="sec">Where your checklist came from</h2>
+          <p class="fine warn">This is the single most important thing on the page. If you cannot say which document a line came from, the tool will mark it unsourced on every output it produces.</p>
+          <div class="field">
+            <label for="f-checklistSource">Document you copied the checklist from</label>
+            <input type="text" id="f-checklistSource" maxlength="200" autocomplete="off" placeholder="e.g. sanitary inspection form issued by the City Health Office, or my printed copy of the PD 856 IRR">
+          </div>
+          <div class="field">
+            <label for="f-checklistSourceDate">Date or edition of that copy</label>
+            <input type="text" id="f-checklistSourceDate" maxlength="60" autocomplete="off" placeholder="e.g. form dated 2026-01, or IRR reprint 2019">
+          </div>
+          <p class="fine" id="reg-note"></p>
+        </section>
+
+        <section class="card sticky" id="verdict-card">
+          <h2>Your self-assessment</h2>
+          <div class="result-primary" id="verdict" data-status="no-checklist">
+            <div class="k" id="v-kicker">Self-assessment · not a rating</div>
+            <div class="v" id="v-headline">No checklist loaded</div>
+            <div class="sub" id="v-detail"></div>
+          </div>
+          <div class="counts" id="v-counts"></div>
+          <ul class="msgs" id="v-msgs" aria-live="polite"></ul>
+          <p class="fine warn" id="rating-note"></p>
+          <div class="btnrow">
+            <button class="btn primary" id="go-report" type="button">Go to the printable sheet</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="card" id="step-checklist">
+        <h2>2 · The checklist &mdash; load it, then walk the kitchen</h2>
+        <p class="fine warn">Nothing is loaded for you. Add items one at a time, or import a JSON file in the shape below. Every item needs the requirement in the words of your document, and the chapter / section / page you read it from.</p>
+        <details class="shapebox" id="shape-item">
+          <summary>The shape a checklist item must have</summary>
+          <table class="shape"><thead><tr><th>Field</th><th>Type</th><th>What goes in it</th></tr></thead><tbody></tbody></table>
+        </details>
+        <div class="btnrow tight">
+          <button class="btn primary" id="add-item" type="button">+ Add a checklist item</button>
+          <label class="btn ghost filelabel" for="import">Import a checklist file</label>
+          <input type="file" id="import" accept="application/json,.json" class="sr">
+          <button class="btn ghost" id="blank" type="button">Download a blank file</button>
+          <button class="btn ghost" id="export" type="button">Export everything (JSON)</button>
+          <button class="btn ghost" id="export-photos" type="button">Export with photos</button>
+        </div>
+        <p class="fine">The plain export carries your text only. “Export with photos” also writes the kitchen photos into the file, which makes it large and makes it confidential — treat that file the way you would treat the photographs themselves. Neither file name carries your establishment's name, a permit number or anybody's name.</p>
+        <ul class="msgs" id="io-msgs" aria-live="polite"></ul>
+        <div id="checklist"></div>
+      </section>
+
+      <section class="card" id="step-bands">
+        <h2>3 · Rating bands &mdash; load them, then confirm each one</h2>
+        <p class="fine warn">An LGU sanitary rating is commonly written as a letter grade. <strong>This tool ships no letters and no thresholds.</strong> Copy each band off your own document — the grade, the lowest score that falls in it, what your document says it means, and where you read it — then tick the confirmation. Until every band is confirmed the tool will not put a letter on your assessment at all.</p>
+        <details class="shapebox" id="shape-band">
+          <summary>The shape a rating band must have</summary>
+          <table class="shape"><thead><tr><th>Field</th><th>Type</th><th>What goes in it</th></tr></thead><tbody></tbody></table>
+        </details>
+        <div class="btnrow tight"><button class="btn primary" id="add-band" type="button">+ Add a band</button></div>
+        <div id="bands"></div>
+      </section>
+
+      <section class="card" id="step-defects">
+        <h2>4 · Defects to fix before the inspector arrives</h2>
+        <p class="fine">Every item you checked and marked a defect, critical ones first, each naming the checklist item and the document it came from. Photograph the correction and the photo stays on this device, attached to that item. <strong>A photo is a record of what you did, not evidence that the item now passes</strong> — re-check the item to change its answer.</p>
+        <div id="defects"></div>
+        <p class="fine" id="photo-usage"></p>
+      </section>
+
+      <section class="card" id="step-permits">
+        <h2>5 · Sanitary permit and food-handler health certificates</h2>
+        <p class="fine">Copy the expiry from each document. Link a record to the checklist item that requires it, and the status will name that rule. <strong>Health-certificate details are personal data</strong> — they stay in this browser, they are never uploaded, and they never appear in the name of a file you export.</p>
+        <details class="shapebox" id="shape-permit">
+          <summary>The shape a permit or certificate record must have</summary>
+          <table class="shape"><thead><tr><th>Field</th><th>Type</th><th>What goes in it</th></tr></thead><tbody></tbody></table>
+        </details>
+        <div class="btnrow tight">
+          <button class="btn primary" id="add-permit" type="button">+ Add a permit or certificate</button>
+        </div>
+        <div id="permits"></div>
+      </section>
+
+      <section class="card" id="step-report">
+        <h2>6 · The printable self-assessment sheet</h2>
+        <p class="fine warn">This layout is <strong>this tool's own working layout</strong>. It is not a prescribed form and it is not the inspection report a sanitary inspector fills in. Check it against whatever your city or municipal health office actually asks for before you use it for anything beyond your own preparation. The layout lives in one file, <code>assets/report.js</code>.</p>
+        <div class="btnrow tight">
+          <button class="btn primary" id="print-sheet" type="button">Print this sheet</button>
+          <button class="btn ghost" id="clear-all" type="button">Clear everything from this browser</button>
+        </div>
+        <div class="a4-scroll"><div class="a4" id="sheet"></div></div>
+      </section>
+
+      <section class="prose">
+        <h2>How the self-assessment is worked out</h2>
+        <p>Every item on your checklist carries a whole number of points — the weight your own document gives it, or <code>1</code> for every item if your document gives no weights. Answering an item <strong>meets it</strong> earns its points. Answering it <strong>defect</strong> earns none but still counts in the total. Answering it <strong>not applicable</strong> takes it out of both halves, which is what a checklist means by N/A — it does not quietly award the points. <strong>Not checked</strong> does none of those things: it blocks the assessment.</p>
+        <p>The score is then compared against the bands you loaded by cross-multiplying whole numbers — <code>earned × 1000 ≥ minimum-tenths × possible</code> — so a score sitting exactly on a band boundary is decided exactly, and no rounded decimal ever moves a grade. Thresholds are held as whole numbers of tenths of a percent, never as binary floats. The percentage you see is for reading only; it is rounded half-up to one decimal place and it is not what the comparison uses.</p>
+        <p>On expiry: the tool compares plain calendar dates in UTC, so a permit never changes status at midnight because of a timezone. An expired document reads <em>expired N days ago</em> and has no "days left". A renewal you have <em>applied</em> for but that has not been <em>granted</em> is shown as applied and changes nothing — the document on file is the one that counts. A record with no expiry reads <strong>no expiry recorded</strong>, which is not the same as valid.</p>
+
+        <h2>What this tool refuses to do</h2>
+        <ul>
+          <li><strong>It will not tell you your rating.</strong> A sanitary rating is an inspector's determination. The output is your own answers measured against your own bands, and it is labelled that way everywhere it appears, including on paper.</li>
+          <li><strong>It will not guess a checklist.</strong> With nothing loaded it says it is assessing nothing. It ships no example file, because an example gets copied and a fabricated checklist is worse than an empty one.</li>
+          <li><strong>It will not estimate a band while an item is unchecked</strong>, and it will not treat an unchecked item as a pass. It tells you how many are left, and how many of those you marked critical.</li>
+          <li><strong>It will not put a letter on anything until the bands are confirmed</strong> against your document, with a source and an effective date on each.</li>
+          <li><strong>It applies no cap or penalty of its own</strong> when a critical item fails. It flags the failure loudly and tells you to read your copy — many sanitary codes cap a grade in that situation, and this tool does not know what yours says.</li>
+          <li><strong>It states no chapter, section, fee, validity period, score threshold or penalty.</strong> Every one of those is a field you fill in from your own copy, and every output shows what you wrote.</li>
+          <li>It is not an application, not an inspection, and not legal advice. Using it makes nobody compliant, permitted or rated.</li>
+        </ul>
+
+        <h2>Where your data lives</h2>
+        <p>Everything you type and every photo you attach is kept in this browser's local storage, on this device, under the keys <code>pd856-selfaudit-v1</code> and <code>pd856-photos-v1</code>. There is no account, no server and no sync — the page's Content-Security-Policy sets <code>connect-src 'none'</code> and <code>form-action 'none'</code>, so it cannot make a network call or submit a form even by accident.</p>
+        <p>Anyone who can unlock this device and open this browser profile can read that data: kitchen photos, your checklist answers, and whatever you recorded about your food handlers' health certificates. That is a real consideration for a shared back-office computer — health-certificate details are personal data about your staff. Exported files are named generically and never carry the establishment's name, a permit number or a person's name in the file name, but the file's <em>contents</em> do, so treat an export the way you would treat the paper documents.</p>
+        <p>Photos are shrunk in the browser before they are stored, and if storage runs out the save fails <em>loudly</em> and the photo is dropped rather than silently lost. Browser storage is not a backup: clearing site data, or a browser that evicts storage, takes it with it. Export the JSON and keep the originals in your phone's gallery too.</p>
+
+        <h2>Related Open MSME tools</h2>
+        <ul>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/food-permit-license-renewal-tracker/">Food permit &amp; licence renewal tracker</a> &mdash; a fuller register for tracking every permit and licence a food business holds, with the renewal window.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/fda-ph-license-renewal-tracker/">FDA PH licence renewal tracker</a> &mdash; for the FDA Licence to Operate, which is a separate requirement from the LGU sanitary permit.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/fssai-licence-tier-display-kit/">FSSAI licence tier &amp; display kit</a> &mdash; the Indian counterpart: which licence tier a food business needs, plus a hygiene self-audit.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All Open MSME tools</a></li>
+        </ul>
+
+        <div class="note">Free and open source under the MIT licence. Runs entirely in your browser. Report a problem or send a correction on the repository.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/checklist.js"></script>
+  <script src="assets/audit.js"></script>
+  <script src="assets/report.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

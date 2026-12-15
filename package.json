@@ -1,0 +1,11 @@
+{
+  "name": "pd-856-sanitary-permit-food",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}
